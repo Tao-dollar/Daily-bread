@@ -1,0 +1,43 @@
+:root {
+  color-scheme: light;
+
+  /* Palette: cream, white, muted green, warm gold, deep green */
+  --cream: #fbf6ea;
+  --cream-2: #f3ebd6;
+  --white: #fffefb;
+  --green-900: #12301f;
+  --green-800: #1f4d3a; /* deep green */
+  --green-700: #2a6a50;
+  --sage-400: #8fae96; /* muted green */
+  --sage-200: #d3e2d4;
+  --sage-100: #e8f0e5;
+  --gold-500: #d9a441; /* warm gold */
+  --gold-400: #e7ba5f;
+  --gold-200: #f4e2b0;
+  --ink: #17302a;
+  --ink-soft: #445f53;
+  --line: rgb(31 77 58 / 0.16);
+  --focus: #1f4d3a;
+
+  /* Type */
+  --font-display: "Young Serif", Georgia, "Times New Roman", serif;
+  --font-body: "Figtree Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.625rem;
+  --fs-2xl: clamp(1.9rem, 1.4rem + 2vw, 2.6rem);
+  --fs-hero: clamp(2.6rem, 1.8rem + 4vw, 4rem);
+
+  /* Shape: different roles get different radii */
+  --r-input: 14px;
+  --r-card: 24px;
+  --r-pill: 999px;
+  --blob: 62% 38% 55% 45% / 48% 58% 42% 52%;
+
+  --shadow-card: 0 1px 2px rgb(31 77 58 / 0.06), 0 8px 24px -10px rgb(31 77 58 / 0.18);
+  --shadow-pop: 0 20px 50px -12px rgb(18 48 31 / 0.35);
+
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --nav-h: 68px;
+}

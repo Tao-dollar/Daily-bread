@@ -26,6 +26,16 @@ npm run dev        # http://localhost:5173
 
 To publish, upload the `dist/` folder to any static host after `npm run build`.
 
+## Deploy in one click
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Tao-dollar/Daily-bread)
+
+The repository also includes GitHub Pages and Vercel configuration:
+
+- **GitHub Pages:** merge to `main`; `.github/workflows/deploy.yml` builds and publishes `dist/` automatically.
+- **Vercel:** import the repository or use `vercel.json`; the build command is `npm run build`.
+- **Netlify:** the included `netlify.toml` uses `npm run build` and publishes `dist/`.
+
 ## Using the app
 
 - **Today**: your reading for the day. Press **Mark as read**, step through readings with the arrows,

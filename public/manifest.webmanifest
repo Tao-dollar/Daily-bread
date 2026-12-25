@@ -2,13 +2,13 @@
   "name": "Daily Bread",
   "short_name": "Daily Bread",
   "description": "Read the New Testament one small step at a time.",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#fbf7ee",
   "theme_color": "#1f4d3a",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

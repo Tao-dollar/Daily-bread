@@ -12,6 +12,7 @@ interface Props {
 
 export function AppShell({ route, streak, saveFailed, children }: Props) {
   const mainRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
   const first = useRef(true);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -31,8 +32,15 @@ export function AppShell({ route, streak, saveFailed, children }: Props) {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
     };
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
     window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    window.addEventListener("pointerdown", closeOnOutsideClick);
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("pointerdown", closeOnOutsideClick);
+    };
   }, [menuOpen]);
 
   return (
@@ -41,7 +49,7 @@ export function AppShell({ route, streak, saveFailed, children }: Props) {
         Skip to content
       </a>
 
-      <header className="menu-bar">
+      <header className="menu-bar" ref={menuRef}>
         <a className="brand" href="#today" aria-label="Daily Bread, go to Today">
           <span className="brand-mark"><Icon name="sprout" size={20} /></span>
           Daily Bread

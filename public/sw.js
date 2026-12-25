@@ -1,5 +1,5 @@
 const CACHE = "daily-bread-v1";
-const CORE = ["/", "/manifest.webmanifest", "/icon.svg"];
+const CORE = ["./", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));
@@ -21,10 +21,10 @@ self.addEventListener("fetch", (event) => {
       fetch(event.request)
         .then((response) => {
           const copy = response.clone();
-          event.waitUntil(caches.open(CACHE).then((cache) => cache.put("/", copy)));
+          event.waitUntil(caches.open(CACHE).then((cache) => cache.put("./", copy)));
           return response;
         })
-        .catch(() => caches.match("/")),
+        .catch(() => caches.match("./")),
     );
     return;
   }
@@ -36,6 +36,6 @@ self.addEventListener("fetch", (event) => {
         event.waitUntil(caches.open(CACHE).then((cache) => cache.put(event.request, copy)));
         return response;
       })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match("/"))),
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match("./"))),
   );
 });
